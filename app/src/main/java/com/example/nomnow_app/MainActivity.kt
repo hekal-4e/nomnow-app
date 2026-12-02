@@ -11,7 +11,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.nomnow_app.ui.theme.NomNowTheme
+import com.example.nomnow_app.presentation.navigation.NomNavHost
+import com.example.nomnow_app.presentation.theme.NomNowTheme
 
 
 class MainActivity : ComponentActivity() {
@@ -20,30 +21,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         val appContainer = (application as NomNowApp).appContainer
         setContent {
-            NomNowTheme {
-                Box(
-                    modifier = Modifier.fillMaxSize(),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(text = "NomNow Foundation Ready!")
-                }
-            }
+            NomNowTheme { NomNavHost(appContainer) }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    NomNowTheme {
-        Greeting("Android")
     }
 }
